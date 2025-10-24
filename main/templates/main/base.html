@@ -6,11 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{% block title %}Blog{% endblock %}</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
   </head>
   <body>
-    <div class="container">
-      <header class="header">
+    <div>
+      <header>
         <h1>Blog</h1>
         <nav>
           <ul>
@@ -20,23 +19,23 @@
             {% endfor %}
           </ul>
         </nav>
-         <div class="auth-buttons">
+         <div>
             {% if user.is_authenticated %}
               {% if user.is_staff %}
-                <a class="btn btn-primary" href="{% url 'admin:index' %}">Aдмін панель</a>
+                <a href="{% url 'admin:index' %}">Aдмін панель</a>
               {% endif %}
-              <a class="btn btn-primary" href="{% url 'accounts:profile' %}">Профіль</a>
-              <a class="btn btn-primary" href="{% url 'accounts:logout' %}">Вийти</a>
+              <a href="{% url 'accounts:profile' %}">Профіль</a>
+              <a href="{% url 'accounts:logout' %}">Вийти</a>
             {% else %}
-              <a class="btn btn-primary" href="{% url 'accounts:login' %}">Вхід</a>
-              <a class="btn btn-primary" href="{% url 'accounts:register' %}"
+              <a href="{% url 'accounts:login' %}">Вхід</a>
+              <a href="{% url 'accounts:register' %}"
               >Реєстрація</a
             >
             {% endif %}
         </div>
       </header>
-      <main class="main">{% block content %}{% endblock %}</main>
-      <footer class="footer">
+      <main>{% block content %}{% endblock %}</main>
+      <footer>
         <p>&copy; 2025 Blog. All rights reserved.</p>
       </footer>
     </div>

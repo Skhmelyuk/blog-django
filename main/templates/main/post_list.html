@@ -3,29 +3,29 @@
 {% block title %} Posts {% endblock %}
 
 {% block content %}
-<h1 class="posts-title">{% if category %}{{ category.name }}{% else %}Всі пости{% endif %}</h1>
-<div class="sort-buttons">
-  <a href="?sort=new" class="sort-btn {% if current_sort == 'new' %}active{% endif %}">Спочатку нові</a>
-  <a href="?sort=old" class="sort-btn {% if current_sort == 'old' %}active{% endif %}">Спочатку старі</a>
-  <a href="?sort=popular" class="sort-btn {% if current_sort == 'popular' %}active{% endif %}">Спочатку популярні</a>
+<h1>{% if category %}{{ category.name }}{% else %}Всі пости{% endif %}</h1>
+<div>
+  <a href="?sort=new">Спочатку нові</a>
+  <a href="?sort=old">Спочатку старі</a>
+  <a href="?sort=popular">Спочатку популярні</a>
 </div>
-<div class="posts-container">
+<div>
   {% for post in posts %}
-  <div class="post">
+  <div>
     {% if post.image %}
     <img src="{{ post.image.url }}" alt="{{ post.title }}">
     {% endif %}
-    <h2 class="post-title">{{ post.title }}</h2>
-    <p class="post-content">{{ post.content|truncatewords:30 }}</p>
-    <div class="post-meta">
-      <p class="post-author">👤 {{ post.author }}</p>
-      <p class="post-created_at">📅 {{ post.created_at|date:"d.m.Y" }}</p>
-      <p class="post-updated_at">👁️ {{ post.views }} переглядів</p>
+    <h2>{{ post.title }}</h2>
+    <p>{{ post.content|truncatewords:30 }}</p>
+    <div>
+      <p>👤 {{ post.author }}</p>
+      <p>📅 {{ post.created_at|date:"d.m.Y" }}</p>
+      <p>👁️ {{ post.views }} переглядів</p>
     </div>
     <a href="{{ post.get_absolute_url }}">Читати далі →</a>
   </div>
   {% empty %}
-  <p class="no-posts">Пости не знайдено.</p>
+  <p>Пости не знайдено.</p>
   {% endfor %}
 </div>
 {% endblock %}

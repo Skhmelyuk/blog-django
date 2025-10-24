@@ -3,39 +3,39 @@
 {% block title %}{{ post.title }}{% endblock %}
 
 {% block content %}
-<article class="post-detail">
-  <div class="post-detail-header">
-    <h1 class="post-detail-title">{{ post.title }}</h1>
-    <div class="post-detail-meta">
-      <span class="meta-item">👤 {{ post.author }}</span>
-      <span class="meta-item">📅 {{ post.created_at|date:"d.m.Y H:i" }}</span>
-      <span class="meta-item">👁️ {{ post.views }} переглядів</span>
-      <span class="meta-item">📂 <a href="{{ post.category.get_absolute_url }}">{{ post.category.name }}</a></span>
+<article>
+  <div>
+    <h1>{{ post.title }}</h1>
+    <div>
+      <span>👤 {{ post.author }}</span>
+      <span>📅 {{ post.created_at|date:"d.m.Y H:i" }}</span>
+      <span>👁️ {{ post.views }} переглядів</span>
+      <span>📂 <a href="{{ post.category.get_absolute_url }}">{{ post.category.name }}</a></span>
     </div>
   </div>
 
   {% if post.image %}
-  <div class="post-detail-image">
+  <div>
     <img src="{{ post.image.url }}" alt="{{ post.title }}">
   </div>
   {% endif %}
 
-  <div class="post-detail-content">
+  <div>
     {{ post.content|linebreaks }}
   </div>
 
-  <div class="post-detail-footer">
-    <p class="post-updated">Оновлено: {{ post.updated_at|date:"d.m.Y H:i" }}</p>
-    <a href="{% url 'main:post_list' %}" class="back-btn">← Повернутися до списку</a>
+  <div>
+    <p>Оновлено: {{ post.updated_at|date:"d.m.Y H:i" }}</p>
+    <a href="{% url 'main:post_list' %}">← Повернутися до списку</a>
   </div>
 </article>
 
 {% if related_posts %}
-<section class="related-posts">
-  <h2 class="related-title">Схожі пости</h2>
-  <div class="related-grid">
+<section>
+  <h2>Схожі пости</h2>
+  <div>
     {% for related in related_posts %}
-    <div class="related-card">
+    <div>
       {% if related.image %}
       <img src="{{ related.image.url }}" alt="{{ related.title }}">
       {% endif %}
