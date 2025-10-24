@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Blog{% endblock %}</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <h1>Blog</h1>
+        <nav>
+          <ul>
+            <li><a href="{% url 'main:post_list' %}">Всі пости</a></li>
+            {% for category in categories %}
+               <li><a href="{{ category.get_absolute_url }}">{{ category.name }}</a></li>
+            {% endfor %}
+          </ul>
+        </nav>
+         <div class="auth-buttons">
+            {% if user.is_authenticated %}
+              {% if user.is_staff %}
+                <a class="btn btn-primary" href="{% url 'admin:index' %}">Aдмін панель</a>
+              {% endif %}
+              <a class="btn btn-primary" href="{% url 'accounts:profile' %}">Профіль</a>
+              <a class="btn btn-primary" href="{% url 'accounts:logout' %}">Вийти</a>
+            {% else %}
+              <a class="btn btn-primary" href="{% url 'accounts:login' %}">Вхід</a>
+              <a class="btn btn-primary" href="{% url 'accounts:register' %}"
+              >Реєстрація</a
+            >
+            {% endif %}
+        </div>
+      </header>
+      <main class="main">{% block content %}{% endblock %}</main>
+      <footer class="footer">
+        <p>&copy; 2025 Blog. All rights reserved.</p>
+      </footer>
+    </div>
+  </body>
+</html>
