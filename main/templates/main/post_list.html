@@ -3,29 +3,24 @@
 {% block title %} Posts {% endblock %}
 
 {% block content %}
-<h1>{% if category %}{{ category.name }}{% else %}Всі пости{% endif %}</h1>
-<div>
-  <a href="?sort=new">Спочатку нові</a>
-  <a href="?sort=old">Спочатку старі</a>
-  <a href="?sort=popular">Спочатку популярні</a>
-</div>
-<div>
-  {% for post in posts %}
-  <div>
-    {% if post.image %}
-    <img src="{{ post.image.url }}" alt="{{ post.title }}">
-    {% endif %}
-    <h2>{{ post.title }}</h2>
-    <p>{{ post.content|truncatewords:30 }}</p>
-    <div>
-      <p>👤 {{ post.author }}</p>
-      <p>📅 {{ post.created_at|date:"d.m.Y" }}</p>
-      <p>👁️ {{ post.views }} переглядів</p>
-    </div>
-    <a href="{{ post.get_absolute_url }}">Читати далі →</a>
+{% include 'main/components/form.html' %}
+<div class="mb-8">
+  <h1 class="text-4xl font-bold text-gray-800 mb-4">{% if category %}{{ category.name }}{% else %}Всі пости{% endif %}</h1>
+  <div class="flex flex-wrap gap-3">
+    <a href="?sort=new" class="px-4 py-2 bg-teal-100 text-teal-700 rounded-lg hover:bg-teal-200 transition-colors font-medium">Спочатку нові</a>
+    <a href="?sort=old" class="px-4 py-2 bg-teal-100 text-teal-700 rounded-lg hover:bg-teal-200 transition-colors font-medium">Спочатку старі</a>
+    <a href="?sort=popular" class="px-4 py-2 bg-teal-100 text-teal-700 rounded-lg hover:bg-teal-200 transition-colors font-medium">Спочатку популярні</a>
   </div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+  {% for post in posts %}
+     {% include 'main/components/post.html' %} 
   {% empty %}
-  <p>Пости не знайдено.</p>
+  <div class="col-span-full">
+    <p class="text-center text-gray-500 text-lg py-12">Пости не знайдено.</p>
+  </div>
   {% endfor %}
+  {% include 'main/components/pagination-v1.html' %}
 </div>
 {% endblock %}

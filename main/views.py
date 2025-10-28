@@ -1,6 +1,7 @@
-from unicodedata import category
 from django.shortcuts import render, get_object_or_404
 from .models import Post, Category
+from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
+from django.db.models import Q
 
 from django.http import JsonResponse
 
@@ -9,10 +10,21 @@ def post_list(request, category_slug=None):
   posts = Post.objects.all()
 
   category = None
+  search_query = None
 
   if category_slug:
     category = get_object_or_404(Category, slug=category_slug)
     posts = Post.objects.filter(category=category)
+
+
+  search_query = request.GET.get('q')
+  if search_query:
+    posts = posts.filter(
+      Q(title__icontains=search_query) |
+      Q(content__icontains=search_query) |
+      Q(author__username__icontains=search_query)
+    )
+
 
   sort = request.GET.get('sort')
   if sort == 'new':
@@ -22,10 +34,23 @@ def post_list(request, category_slug=None):
   elif sort == 'popular':
     posts = posts.order_by('-views')
 
+  paginator = Paginator(posts, 3)
+  page = request.GET.get('page')
+
+  try:
+    posts = paginator.page(page)
+  except PageNotAnInteger:
+    posts = paginator.page(1)
+  except EmptyPage:
+    posts = paginator.page(paginator.num_pages)
+
+
 
   return render(request, 'main/post_list.html', {'posts': posts, 
                                                  'categories': categories, 
-                                                 'category': category})
+                                                 'category': category,
+                                                 'search_query': search_query
+                                                 })
 
 
 def post_detail(request, id, slug):
