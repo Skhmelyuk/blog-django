@@ -72,3 +72,26 @@ def time_ago(date):
         return f"{days} дн тому"
     else:
         return date.strftime("%d.%m.%Y")
+
+
+@register.filter
+def highlight_search(text, query):
+    """
+    Підсвічує пошуковий запит у тексті
+    """
+    from django.utils.safestring import mark_safe
+    from django.utils.html import escape
+
+    if not query:
+        return text
+
+    text = escape(str(text))
+    query = escape(str(query))
+
+    # Підсвічуємо знайдене слово
+    highlighted = text.replace(
+        query,
+        f'<mark class="bg-warning">{query}</mark>'
+    )
+
+    return mark_safe(highlighted)      

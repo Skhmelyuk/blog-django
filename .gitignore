@@ -7,5 +7,4 @@ __pycache__/
 .env
 
 media/
-db.sqlite3
 debug.log
