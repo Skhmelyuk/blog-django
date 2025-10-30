@@ -2,11 +2,12 @@ from django.contrib import admin
 from django.utils.html import format_html
 from .models import Post, Category
 
+
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
   list_display = ("id", "name", "slug" )
   prepopulated_fields = {"slug" : ("name", )}
-  
+
 
 @admin.register(Post)
 class PostAdmin(admin.ModelAdmin):
@@ -24,5 +25,5 @@ class PostAdmin(admin.ModelAdmin):
          odj.image.url,
       )
     return format_html('<span>не має зображення</span>')
-  
+
   image_tag.short_description = "Image"

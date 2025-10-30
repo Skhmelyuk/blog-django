@@ -46,8 +46,8 @@ def post_list(request, category_slug=None):
 
 
 
-  return render(request, 'main/post_list.html', {'posts': posts, 
-                                                 'categories': categories, 
+  return render(request, 'main/post_list.html', {'posts': posts,
+                                                 'categories': categories,
                                                  'category': category,
                                                  'search_query': search_query
                                                  })
@@ -63,7 +63,7 @@ def post_detail(request, id, slug):
   return render(request, 'main/post_details.html', {'post': post, 'related_posts': related_posts})
 
 
-def post_api(request): 
+def post_api(request):
   posts = Post.objects.all()
 
   data = {

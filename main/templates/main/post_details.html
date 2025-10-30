@@ -1,4 +1,5 @@
 {% extends 'main/base.html' %}
+{% load blog_filters %}
 
 {% block title %}{{ post.title }}{% endblock %}
 
@@ -6,10 +7,12 @@
 <article class="bg-white rounded-lg shadow-lg overflow-hidden mb-8">
   <div class="p-8">
     <h1 class="text-4xl font-bold text-gray-800 mb-4">{{ post.title }}</h1>
+    <p class="text-gray-600 text-[12px] py-2">Час читання: {{ post.content|reading_time }}</p>
     <div class="flex flex-wrap gap-4 text-sm text-gray-500 mb-6 pb-6 border-b border-gray-200">
       <span class="flex items-center gap-1">👤 {{ post.author }}</span>
       <span class="flex items-center gap-1">📅 {{ post.created_at|date:"d.m.Y H:i" }}</span>
-      <span class="flex items-center gap-1">👁️ {{ post.views }} переглядів</span>
+      <span class="flex items-center gap-1">👁️ {{ post.views|compact_views }} переглядів</span>
+      <span class="flex items-center gap-1">Опублікавано: {{post.created_at|time_ago}}</span>
       <span class="flex items-center gap-1">📂 <a href="{{ post.category.get_absolute_url }}" class="text-teal-600 hover:text-teal-700 font-medium">{{ post.category.name }}</a></span>
     </div>
   </div>
@@ -20,7 +23,7 @@
   </div>
   {% endif %}
 
-  <div class="p-8 prose prose-lg max-w-none">
+  <div class="p-8 prose prose-lg max-w-none text-black">
     {{ post.content|linebreaks }}
   </div>
 

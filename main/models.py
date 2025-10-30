@@ -14,11 +14,11 @@ class Category(models.Model):
     verbose_name_plural = "Категорії"
 
   def __str__(self):
-    return self.name
+    return f"{self.name}"
 
   def get_absolute_url(self):
       return reverse("main:post_list_by_category", args=[self.slug])
-  
+
 
 class Post(models.Model):
   category = models.ForeignKey(Category, on_delete=models.CASCADE)
@@ -37,6 +37,6 @@ class Post(models.Model):
 
   def __str__(self):
     return f"{self.title} - {self.created_at}"
-  
+
   def get_absolute_url(self):
     return reverse("main:post_detail", args=[self.id, self.slug])
