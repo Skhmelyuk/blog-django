@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-{% load static %}
 {% load static tailwind_tags %}
 {% load blog_tags %}
 <html lang="en">
@@ -14,7 +13,7 @@
       <header class="bg-white shadow-md">
         <div class="container mx-auto px-4 py-4">
           <div class="flex items-center justify-between">
-            <h1 class="text-3xl font-bold text-green-600">Blog</h1>
+            <h1 class="text-3xl font-bold text-teal-600">Blog</h1>
             <div class="flex items-center gap-4">
               {% if user.is_authenticated %}
                 {% if user.is_staff %}
@@ -24,7 +23,11 @@
                       Адмін панель
                   </a>
                 {% endif %}
-                <a href="{% url 'accounts:profile' %}" class="text-gray-700 hover:text-teal-600 transition-colors">Профіль</a>
+                <a 
+                  href="{% url 'accounts:profile' %}" 
+                  class="text-gray-700 hover:text-teal-600 transition-colors">
+                    Профіль
+                </a>
                 <a href="{% url 'accounts:logout' %}" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition-colors">Вийти</a>
               {% else %}
                 <a href="{% url 'accounts:login' %}" class="text-gray-700 hover:text-teal-600 transition-colors">Вхід</a>
@@ -36,11 +39,12 @@
             <ul class="flex flex-wrap gap-4">
               <li><a href="{% url 'main:post_list' %}" class="text-gray-700 hover:text-teal-600 font-medium transition-colors">Всі пости</a></li>
               {% for category in categories %}
-                <li>
-                    <a href="{{ category.get_absolute_url }}" class="text-gray-700 hover:text-teal-600 font-medium transition-colors">
+                <li class="flex items-center gap-2">
+                    <a href="{{ category.get_absolute_url }}" class="text-gray-700 hover:text-teal-600 font-medium transition-colors {% if category == request.resolved_k %}text-teal-600{% endif %}">
                       {{ category.name }} 
-                      <span class="badge badge-secondary">{% posts_count_in_category category %}</span>
+                     
                     </a>
+                    <span class="badge bg-teal-600 text-white border-0">{% posts_count_in_category category %}</span>
                 </li>
               {% endfor %}
             </ul>

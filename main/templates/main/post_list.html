@@ -1,15 +1,23 @@
 {% extends 'main/base.html' %}
 
-{% block title %} Posts {% endblock %}
+{% block title %}
+  {% if search_query %}Пошук: {{ search_query }}
+  {% elif category %}{{ category.name }}
+  {% else %}Всі пости{% endif %}
+{% endblock %}
 
 {% block content %}
-{% include 'main/components/form.html' %}
+{% include 'main/components/search_form.html' %}
 <div class="mb-8">
-  <h1 class="text-4xl font-bold text-blue-600 mb-4">{% if category %}{{ category.name }}{% else %}Всі пости{% endif %}</h1>
+  <h1 class="text-4xl font-bold text-gray-800 mb-6">
+    {% if search_query %} Результати пошуку 
+    {% elif category %} {{ category.name }} 
+    {% else %} Всі пости {% endif %}
+  </h1>
   <div class="flex flex-wrap gap-3">
-    <a href="?sort=new" class="px-4 py-2 bg-teal-100 text-teal-700 rounded-lg hover:bg-teal-200 transition-colors font-medium">Спочатку нові</a>
-    <a href="?sort=old" class="px-4 py-2 bg-teal-100 text-teal-700 rounded-lg hover:bg-teal-200 transition-colors font-medium">Спочатку старі</a>
-    <a href="?sort=popular" class="px-4 py-2 bg-teal-100 text-teal-700 rounded-lg hover:bg-teal-200 transition-colors font-medium">Спочатку популярні</a>
+    <a href="?sort=new{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}" class="px-4 py-2 bg-teal-100 text-teal-700 rounded-lg hover:bg-teal-200 transition-colors font-medium">Спочатку нові</a>
+    <a href="?sort=old{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}" class="px-4 py-2 bg-teal-100 text-teal-700 rounded-lg hover:bg-teal-200 transition-colors font-medium">Спочатку старі</a>
+    <a href="?sort=popular{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}" class="px-4 py-2 bg-teal-100 text-teal-700 rounded-lg hover:bg-teal-200 transition-colors font-medium">Спочатку популярні</a>
   </div>
 </div>
 
@@ -17,10 +25,14 @@
   {% for post in posts %}
      {% include 'main/components/post.html' %} 
   {% empty %}
-  <div class="col-span-full">
-    <p class="text-center text-gray-500 text-lg py-12">Пости не знайдено.</p>
-  </div>
+<div class="col-span-full">
+  <p class="text-center text-gray-500 text-lg py-12">
+    {% if search_query %} Нічого не знайдено за запитом "{{ search_query }}". Спробуйте інші ключові слова. 
+    {% else %} Пости не знайдено. 
+    {% endif %}
+  </p>
+</div>
   {% endfor %}
-  {% include 'main/components/pagination-v1.html' %}
+  {% include 'main/components/pagination.html' %}
 </div>
 {% endblock %}

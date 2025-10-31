@@ -3,8 +3,6 @@ from .models import Post, Category
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from django.db.models import Q
 
-from django.http import JsonResponse
-
 def post_list(request, category_slug=None):
   categories = Category.objects.all()
   posts = Post.objects.all()
@@ -21,8 +19,7 @@ def post_list(request, category_slug=None):
   if search_query:
     posts = posts.filter(
       Q(title__icontains=search_query) |
-      Q(content__icontains=search_query) |
-      Q(author__username__icontains=search_query)
+      Q(content__icontains=search_query)
     )
 
 
@@ -54,24 +51,13 @@ def post_list(request, category_slug=None):
 
 
 def post_detail(request, id, slug):
+  categories = Category.objects.all()
   post = get_object_or_404(Post, id=id, slug=slug)
   post.views +=1
   post.save()
 
   related_posts = Post.objects.filter(category=post.category).exclude(id=post.id)[:4]
 
-  return render(request, 'main/post_details.html', {'post': post, 'related_posts': related_posts})
+  return render(request, 'main/post_details.html', {'post': post, 'related_posts': related_posts, 'categories': categories})
 
 
-def post_api(request):
-  posts = Post.objects.all()
-
-  data = {
-    "posts": [{
-      "id": post.id,
-      "title": post.title,
-      "content": post.content,
-    } for post in posts
-  ]}
-
-  return JsonResponse(data)

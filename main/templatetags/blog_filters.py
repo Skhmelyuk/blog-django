@@ -77,21 +77,29 @@ def time_ago(date):
 @register.filter
 def highlight_search(text, query):
     """
-    Підсвічує пошуковий запит у тексті
+    Підсвічує пошуковий запит у тексті, зберігаючи HTML-теги
     """
     from django.utils.safestring import mark_safe
     from django.utils.html import escape
 
     if not query:
-        return text
+        return mark_safe(str(text))
 
-    text = escape(str(text))
-    query = escape(str(query))
-
-    # Підсвічуємо знайдене слово
-    highlighted = text.replace(
-        query,
-        f'<mark class="bg-warning">{query}</mark>'
+    text_str = str(text)
+    query_str = str(query)
+    
+    # Видаляємо HTML-теги для пошуку
+    text_without_tags = re.sub(r'<[^>]+>', '', text_str)
+    
+    # Якщо запит не знайдено в тексті без тегів, повертаємо оригінальний текст
+    if query_str.lower() not in text_without_tags.lower():
+        return mark_safe(text_str)
+    
+    # Підсвічуємо у тексті без тегів (case-insensitive)
+    pattern = re.compile(re.escape(query_str), re.IGNORECASE)
+    highlighted = pattern.sub(
+        f'<mark class="bg-warning">{query_str}</mark>',
+        text_without_tags
     )
 
-    return mark_safe(highlighted)      
+    return mark_safe(highlighted)

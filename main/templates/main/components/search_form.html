@@ -1,4 +1,4 @@
-<form method="get" action="{% if category %}{{ category.get_absolute_url }}{% else %}{% url 'main:post_list' %}{% endif %}" class="mb-8">
+<form class="text-gray-600 mb-8" method="get" action="{% if category %}{{ category.get_absolute_url }}{% else %}{% url 'main:post_list' %}{% endif %}">
   <div class="flex gap-2">
     <input 
       type="text" 

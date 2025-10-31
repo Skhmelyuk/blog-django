@@ -4,7 +4,7 @@
 {% block title %}{{ post.title }}{% endblock %}
 
 {% block content %}
-<article class="bg-white rounded-lg shadow-lg overflow-hidden mb-8">
+<article class="bg-white rounded-lg shadow-lg overflow-hidden mb-8 text-gray-700">
   <div class="p-8">
     <h1 class="text-4xl font-bold text-gray-800 mb-4">{{ post.title }}</h1>
     <p class="text-gray-600 text-[12px] py-2">Час читання: {{ post.content|reading_time }}</p>
@@ -23,8 +23,8 @@
   </div>
   {% endif %}
 
-  <div class="p-8 prose prose-lg max-w-none text-black">
-    {{ post.content|linebreaks }}
+  <div class="p-8 max-w-none">
+    {{ post.content|safe }}
   </div>
 
   <div class="p-8 pt-6 border-t border-gray-200 flex items-center justify-between">
