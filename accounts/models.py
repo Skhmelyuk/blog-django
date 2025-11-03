@@ -12,6 +12,8 @@ class Profile(models.Model):
     birth_date = models.DateField(null=True, blank=True, verbose_name="Дата народження")
     location = models.CharField(max_length=50, blank=True, verbose_name='Місто')
     website = models.URLField(blank=True, verbose_name='Веб сайт')
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
         verbose_name='Профіль'
@@ -20,3 +22,12 @@ class Profile(models.Model):
     def __str__(self):
         return f"Профіль {self.user.username}"
 
+@receiver(post_save, sender=User)
+def create_user_profile(sender, instance, created, **kwargs):
+    if created:
+        Profile.objects.create(user=instance)
+
+@receiver(post_save, sender=User)
+def save_user_profile(sender, instance, **kwargs):
+    if hasattr(instance, 'profile'):
+        instance.profile.save()
