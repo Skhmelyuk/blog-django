@@ -17,6 +17,12 @@
             <div class="flex items-center gap-4">
               {% if user.is_authenticated %}
                 {% if user.is_staff %}
+                  <a
+                    href="{% url 'main:post_create' %}"
+                    class="bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 rounded-lg transition-colors font-semibold"
+                  >
+                    ✨ Створити пост
+                  </a>
                   <a 
                     href="{% url 'admin:index' %}" 
                     class="text-gray-700 hover:text-teal-600 transition-colors">

@@ -1,7 +1,81 @@
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import render, get_object_or_404, redirect
 from .models import Post, Category
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from django.db.models import Q
+from .forms import PostForm
+from django.contrib.auth.decorators import login_required
+from django.contrib import messages
+
+@login_required
+def post_create(request):
+  categories = Category.objects.all()
+  
+  if request.method == 'POST':
+    form = PostForm(request.POST, request.FILES)
+    if form.is_valid():
+      post = form.save(commit=False)
+      post.author = request.user
+      post.save()
+      messages.success(request, 'Пост успішно створений!')
+      return redirect('main:post_detail', id=post.id, slug=post.slug)
+  else:
+    form = PostForm()
+
+  return render(request, 'main/post_create.html', {'form': form, 'categories': categories})
+
+@login_required
+def post_delete(request, post_id):
+    """Видалення поста (тільки автор або адмін)"""
+    post = get_object_or_404(Post, id=post_id)
+
+    # Перевіряємо, чи користувач є автором або адміном
+    if request.user != post.author and not request.user.is_staff:
+        messages.error(request, 'Ви не маєте прав для видалення цього поста.')
+        return redirect('main:post_detail', id=post.id, slug=post.slug)
+
+    if request.method == 'POST':
+        post.delete()
+        messages.success(request, 'Пост успішно видалено!')
+        return redirect('main:post_list')
+
+    context = {
+        'post': post,
+        'categories': Category.objects.all(),
+    }
+
+    return render(request, 'main/post_delete_confirm.html', context)
+
+
+@login_required
+def post_edit(request, post_id):
+    """Редагування поста (тільки автор або адмін)"""
+    post = get_object_or_404(Post, id=post_id)
+    categories = Category.objects.all()
+
+    # Перевіряємо, чи користувач є автором або адміном
+    if request.user != post.author and not request.user.is_staff:
+        messages.error(request, 'Ви не маєте прав для редагування цього поста.')
+        return redirect('main:post_detail', id=post.id, slug=post.slug)
+
+    if request.method == 'POST':
+        form = PostForm(request.POST, request.FILES, instance=post)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Пост успішно оновлено!')
+            return redirect('main:post_detail', id=post.id, slug=post.slug)
+        else:
+            messages.error(request, 'Помилка при оновленні поста. Перевірте дані.')
+    else:
+        form = PostForm(instance=post)
+
+    context = {
+        'form': form,
+        'post': post,
+        'categories': categories,
+        'is_edit': True,
+    }
+
+    return render(request, 'main/post_create.html', context)
 
 def post_list(request, category_slug=None):
   categories = Category.objects.all()
@@ -42,12 +116,13 @@ def post_list(request, category_slug=None):
     posts = paginator.page(paginator.num_pages)
 
 
+  context = {'posts': posts,
+             'categories': categories,
+             'category': category,
+             'search_query': search_query
+            }
 
-  return render(request, 'main/post_list.html', {'posts': posts,
-                                                 'categories': categories,
-                                                 'category': category,
-                                                 'search_query': search_query
-                                                 })
+  return render(request, 'main/post_list.html', context)
 
 
 def post_detail(request, id, slug):
