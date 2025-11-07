@@ -6,6 +6,7 @@ from .forms import PostForm
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from comments.forms import CommentForm
+import os
 
 @login_required
 def post_create(request):
@@ -35,6 +36,7 @@ def post_delete(request, post_id):
         return redirect('main:post_detail', id=post.id, slug=post.slug)
 
     if request.method == 'POST':
+        # Видаляємо пост (коментарі та зображення видаляться автоматично)
         post.delete()
         messages.success(request, 'Пост успішно видалено!')
         return redirect('main:post_list')

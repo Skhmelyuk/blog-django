@@ -12,11 +12,11 @@
   <!-- Форма додавання коментаря (тільки для авторизованих) -->
   {% if user.is_authenticated %}
   <div
-    class="mb-10 bg-gradient-to-br from-teal-50 to-emerald-50 rounded-2xl p-6 border border-teal-100"
+    class="mb-10 bg-linear-to-br from-teal-50 to-emerald-50 rounded-2xl p-6 border border-teal-100"
   >
     <div class="flex items-start gap-4">
       <!-- Аватар користувача -->
-      <div class="flex-shrink-0">
+      <div class="shrink-0">
         {% if user.profile.avatar %}
         <img
           src="{{ user.profile.avatar.url }}"
@@ -89,7 +89,7 @@
     >
       <div class="flex items-start gap-4">
         <!-- Аватар автора коментаря -->
-        <div class="flex-shrink-0">
+        <div class="shrink-0">
           {% if comment.author.profile.avatar %}
           <img
             src="{{ comment.author.profile.avatar.url }}"
