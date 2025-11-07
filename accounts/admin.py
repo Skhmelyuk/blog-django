@@ -61,11 +61,11 @@ class ProfileAdmin(admin.ModelAdmin):
         }),
     )
 
-    def avatar_tag(self, odj):
-        if odj.avatar:
+    def avatar_tag(self, obj):
+        if obj.avatar:
             return format_html(
             '<img src="{}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px" />',
-            odj.avatar.url,
+            obj.avatar.url,
         )
         return format_html('<span>не має зображення</span>')
 

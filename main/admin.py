@@ -18,11 +18,11 @@ class PostAdmin(admin.ModelAdmin):
   search_fields = ("title", "content" )
   ordering = ("-created_at", )
 
-  def image_tag(self, odj):
-    if odj.image:
+  def image_tag(self, obj):
+    if obj.image:
       return format_html(
         '<img src="{}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px" />',
-         odj.image.url,
+         obj.image.url,
       )
     return format_html('<span>не має зображення</span>')
 

@@ -7,22 +7,6 @@
 <article class="bg-white rounded-lg shadow-lg overflow-hidden mb-8 text-gray-700">
   <div class="p-8">
     <h1 class="text-4xl font-bold text-gray-800 mb-4">{{ post.title }}</h1>
-    {% if user.is_authenticated and user == post.author or user.is_staff %}
-      <div class="flex gap-3 mb-6">
-        <a
-          href="{% url 'main:post_edit' post_id=post.id %}"
-          class="bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 rounded-lg transition-colors font-semibold"
-        >
-          ✏️ Редагувати
-        </a>
-        <a
-          href="{% url 'main:post_delete' post_id=post.id %}"
-          class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg transition-colors font-semibold"
-        >
-          🗑️ Видалити
-        </a>
-      </div>
-    {% endif %}
     <p class="text-gray-600 text-[12px] py-2">Час читання: {{ post.content|reading_time }}</p>
     <div class="flex flex-wrap gap-4 text-sm text-gray-500 mb-6 pb-6 border-b border-gray-200">
       <span class="flex items-center gap-1">👤 {{ post.author }}</span>
@@ -45,6 +29,22 @@
 
   <div class="p-8 pt-6 border-t border-gray-200 flex items-center justify-between">
     <p class="text-sm text-gray-500">Оновлено: {{ post.updated_at|date:"d.m.Y H:i" }}</p>
+    {% if user.is_authenticated and user == post.author or user.is_staff %}
+      <div class="flex gap-3 mb-6">
+        <a
+          href="{% url 'main:post_edit' post_id=post.id %}"
+          class="bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 rounded-lg transition-colors font-semibold"
+        >
+          ✏️ Редагувати
+        </a>
+        <a
+          href="{% url 'main:post_delete' post_id=post.id %}"
+          class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg transition-colors font-semibold"
+        >
+          🗑️ Видалити
+        </a>
+      </div>
+    {% endif %}
     <a href="{% url 'main:post_list' %}" class="inline-flex items-center gap-2 bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg transition-colors font-medium">← Повернутися до списку</a>
   </div>
 </article>
@@ -68,4 +68,6 @@
   </div>
 </section>
 {% endif %}
+
+{% include 'comments/comment_list.html' %}
 {% endblock %}

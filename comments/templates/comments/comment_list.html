@@ -1,0 +1,173 @@
+<div class="mt-12 border-t border-gray-200 pt-8 text-gray-700">
+  <!-- Заголовок секції коментарів -->
+  <div class="flex items-center justify-between mb-8">
+    <h2 class="text-2xl font-bold text-gray-800">
+      Коментарі
+      <span class="ml-2 text-lg font-normal text-gray-500"
+        >({{ comments_count }})</span
+      >
+    </h2>
+  </div>
+
+  <!-- Форма додавання коментаря (тільки для авторизованих) -->
+  {% if user.is_authenticated %}
+  <div
+    class="mb-10 bg-gradient-to-br from-teal-50 to-emerald-50 rounded-2xl p-6 border border-teal-100"
+  >
+    <div class="flex items-start gap-4">
+      <!-- Аватар користувача -->
+      <div class="flex-shrink-0">
+        {% if user.profile.avatar %}
+        <img
+          src="{{ user.profile.avatar.url }}"
+          alt="{{ user.username }}"
+          class="w-12 h-12 rounded-full border-2 border-teal-400 object-cover"
+        />
+        {% else %}
+        <div
+          class="w-12 h-12 rounded-full border-2 border-teal-400 bg-teal-600 flex items-center justify-center"
+        >
+          <span class="text-xl font-bold text-white"
+            >{{ user.username|first|upper }}</span
+          >
+        </div>
+        {% endif %}
+      </div>
+
+      <!-- Форма -->
+      <div class="flex-1">
+        <form
+          method="post"
+          action="{% url 'comments:add_comment' post.id %}"
+          class="space-y-4"
+        >
+          {% csrf_token %}
+
+          <div>
+            {{ comment_form.content }} {% if comment_form.content.errors %}
+            <div class="mt-2 text-sm text-red-600">
+              {{ comment_form.content.errors }}
+            </div>
+            {% endif %}
+          </div>
+
+          <div class="flex justify-end">
+            <button
+              type="submit"
+              class="bg-teal-600 hover:bg-teal-700 text-white font-semibold px-6 py-2.5 rounded-xl transition-colors shadow-sm"
+            >
+              Додати коментар
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <!-- Повідомлення для неавторизованих -->
+  <div
+    class="mb-10 bg-gray-50 rounded-2xl p-6 border border-gray-200 text-center"
+  >
+    <p class="text-gray-600 mb-4">
+      Щоб залишити коментар, потрібно увійти в систему
+    </p>
+    <a
+      href="{% url 'accounts:login' %}?next={{ request.path }}"
+      class="inline-block bg-teal-600 hover:bg-teal-700 text-white font-semibold px-6 py-2.5 rounded-xl transition-colors"
+    >
+      Увійти
+    </a>
+  </div>
+  {% endif %}
+
+  <!-- Список коментарів -->
+  <div class="space-y-6">
+    {% if comments %} 
+    {% for comment in comments %}
+    <div
+      class="bg-white rounded-xl p-6 border border-gray-200 hover:shadow-md transition-shadow"
+    >
+      <div class="flex items-start gap-4">
+        <!-- Аватар автора коментаря -->
+        <div class="flex-shrink-0">
+          {% if comment.author.profile.avatar %}
+          <img
+            src="{{ comment.author.profile.avatar.url }}"
+            alt="{{ comment.author.username }}"
+            class="w-12 h-12 rounded-full border-2 border-gray-200 object-cover"
+          />
+          {% else %}
+          <div
+            class="w-12 h-12 rounded-full border-2 border-gray-200 bg-gray-400 flex items-center justify-center"
+          >
+            <span class="text-xl font-bold text-white"
+              >{{ comment.author.username|first|upper }}</span
+            >
+          </div>
+          {% endif %}
+        </div>
+
+        <!-- Контент коментаря -->
+        <div class="flex-1">
+          <!-- Заголовок: автор та дата -->
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <span class="font-semibold text-gray-800">
+                {% if comment.author.get_full_name %}
+                {{ comment.author.get_full_name }} {% else %}
+                {{ comment.author.username }} {% endif %}
+              </span>
+              <span class="text-sm text-gray-500 ml-2"
+                >@{{ comment.author.username }}</span
+              >
+            </div>
+            <span class="text-sm text-gray-500"
+              >{{ comment.created_at|date:"d.m.Y H:i" }}</span
+            >
+          </div>
+
+          <!-- Текст коментаря -->
+          <p class="text-gray-700 leading-relaxed mb-4">
+            {{ comment.content }}
+          </p>
+
+          <!-- Дії (редагувати/видалити) -->
+          {% if user.is_authenticated %} {% if user == comment.author or user.is_staff %}
+          <div class="flex gap-3 pt-3 border-t border-gray-100">
+            {% if user == comment.author %}
+            <a
+              href="{% url 'comments:edit_comment' comment.id %}"
+              class="text-sm text-teal-600 hover:text-teal-700 font-medium"
+            >
+              ✏️ Редагувати
+            </a>
+            {% endif %}
+            <form
+              method="post"
+              action="{% url 'comments:delete_comment' comment.id %}"
+              class="inline"
+              onsubmit="return confirm('Ви впевнені, що хочете видалити цей коментар?');"
+            >
+              {% csrf_token %}
+              <button
+                type="submit"
+                class="text-sm text-red-600 hover:text-red-700 font-medium"
+              >
+                🗑️ Видалити
+              </button>
+            </form>
+          </div>
+          {% endif %} {% endif %}
+        </div>
+      </div>
+    </div>
+    {% endfor %} {% else %}
+    <!-- Якщо коментарів немає -->
+    <div class="text-center py-12 bg-gray-50 rounded-xl border border-gray-200">
+      <p class="text-gray-500 text-lg">
+        Поки що немає коментарів. Будьте першим!
+      </p>
+    </div>
+    {% endif %}
+  </div>
+</div>

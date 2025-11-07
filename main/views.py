@@ -5,6 +5,7 @@ from django.db.models import Q
 from .forms import PostForm
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from comments.forms import CommentForm
 
 @login_required
 def post_create(request):
@@ -126,13 +127,33 @@ def post_list(request, category_slug=None):
 
 
 def post_detail(request, id, slug):
+
+  # Отримуємо всі категорії
   categories = Category.objects.all()
+
+  # Отримуємо пост який потрібно відобразити
   post = get_object_or_404(Post, id=id, slug=slug)
-  post.views +=1
+
+  # Збільшуємо лічильник переглядів
+  post.views += 1
   post.save()
 
+  # Отримуємо всі активні коментарі до поста
+  comments = post.comments.filter(is_active=True).select_related('author', 'author__profile')
+  comments_count = comments.count()
+
+  # Форма для додавання коментаря
+  comment_form = CommentForm()
+
+  # Отримуємо подібні пости у кількості 4
   related_posts = Post.objects.filter(category=post.category).exclude(id=post.id)[:4]
 
-  return render(request, 'main/post_details.html', {'post': post, 'related_posts': related_posts, 'categories': categories})
+  return render(request, 'main/post_details.html', {'post': post, 
+                                                    'related_posts': related_posts, 
+                                                    'categories': categories,
+                                                    'comments': comments,
+                                                    'comments_count': comments_count,
+                                                    'comment_form': comment_form
+                                                    })
 
 
