@@ -7,9 +7,8 @@ class CommentAdmin(admin.ModelAdmin):
     """Адмін-панель для коментарів"""
     list_display = ('author', 'post', 'content_preview', 'created_at', 'is_active')
     list_filter = ('is_active', 'created_at', 'updated_at')
-    search_fields = ('author__username', 'post__title', 'content')
+    search_fields = ('post__title', 'content')
     readonly_fields = ('created_at', 'updated_at')
-    date_hierarchy = 'created_at'
 
     fieldsets = (
         ('Основна інформація', {

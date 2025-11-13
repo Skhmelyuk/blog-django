@@ -1,23 +1,23 @@
 {% if posts.has_other_pages %}
-<div class="col-span-full mt-8">
-  <div class="flex justify-center items-center gap-2 flex-wrap">
+<div class="col-span-full mt-12">
+  <div class="flex justify-center items-center gap-3 flex-wrap">
     {% if posts.has_previous %}
     <a
       href="?page=1{% if request.GET.sort %}&sort={{ request.GET.sort }}{% endif %}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}"
-      class="px-4 py-2 bg-white text-teal-700 rounded-lg shadow hover:bg-teal-50 transition-colors font-medium border border-teal-200"
+      class="px-5 py-3 bg-white text-teal-700 rounded-xl shadow-md hover:shadow-lg hover:bg-teal-50 transition-all font-bold border-2 border-teal-200 hover:-translate-y-0.5"
     >
       &laquo; Перша
     </a>
     <a
       href="?page={{ posts.previous_page_number }}{% if request.GET.sort %}&sort={{ request.GET.sort }}{% endif %} {% if request.GET.q %}&q={{ request.GET.q }}{% endif %}"
-      class="px-4 py-2 bg-white text-teal-700 rounded-lg shadow hover:bg-teal-50 transition-colors font-medium border border-teal-200"
+      class="px-5 py-3 bg-white text-teal-700 rounded-xl shadow-md hover:shadow-lg hover:bg-teal-50 transition-all font-bold border-2 border-teal-200 hover:-translate-y-0.5"
     >
       &lsaquo; Попередня
     </a>
     {% endif %}
 
     <span
-      class="px-6 py-2 bg-teal-600 text-white rounded-lg shadow font-semibold"
+      class="px-8 py-3 bg-gradient-to-r from-teal-600 to-emerald-600 text-white rounded-xl shadow-lg font-bold text-lg"
     >
       Сторінка {{ posts.number }} з {{ posts.paginator.num_pages }}
     </span>
@@ -25,13 +25,13 @@
     {% if posts.has_next %}
     <a
       href="?page={{ posts.next_page_number }}{% if request.GET.sort %}&sort={{ request.GET.sort }}{% endif %}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}"
-      class="px-4 py-2 bg-white text-teal-700 rounded-lg shadow hover:bg-teal-50 transition-colors font-medium border border-teal-200"
+      class="px-5 py-3 bg-white text-teal-700 rounded-xl shadow-md hover:shadow-lg hover:bg-teal-50 transition-all font-bold border-2 border-teal-200 hover:-translate-y-0.5"
     >
       Наступна &rsaquo;
     </a>
     <a
       href="?page={{ posts.paginator.num_pages }}{% if request.GET.sort %}&sort={{ request.GET.sort }}{% endif %}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}"
-      class="px-4 py-2 bg-white text-teal-700 rounded-lg shadow hover:bg-teal-50 transition-colors font-medium border border-teal-200"
+      class="px-5 py-3 bg-white text-teal-700 rounded-xl shadow-md hover:shadow-lg hover:bg-teal-50 transition-all font-bold border-2 border-teal-200 hover:-translate-y-0.5"
     >
       Остання &raquo;
     </a>

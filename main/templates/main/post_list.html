@@ -8,16 +8,22 @@
 
 {% block content %}
 {% include 'main/components/search_form.html' %}
-<div class="mb-8">
-  <h1 class="text-4xl font-bold text-gray-800 mb-6">
+<div class="mb-10">
+  <h1 class="text-4xl md:text-5xl font-bold bg-gradient-to-r from-gray-800 to-teal-700 bg-clip-text text-transparent mb-8">
     {% if search_query %} Результати пошуку 
     {% elif category %} {{ category.name }} 
     {% else %} Всі пости {% endif %}
   </h1>
   <div class="flex flex-wrap gap-3">
-    <a href="?sort=new{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}" class="px-4 py-2 bg-teal-100 text-teal-700 rounded-lg hover:bg-teal-200 transition-colors font-medium">Спочатку нові</a>
-    <a href="?sort=old{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}" class="px-4 py-2 bg-teal-100 text-teal-700 rounded-lg hover:bg-teal-200 transition-colors font-medium">Спочатку старі</a>
-    <a href="?sort=popular{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}" class="px-4 py-2 bg-teal-100 text-teal-700 rounded-lg hover:bg-teal-200 transition-colors font-medium">Спочатку популярні</a>
+    <a href="?sort=new{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}" class="px-5 py-2.5 bg-gradient-to-r from-teal-50 to-emerald-50 text-teal-700 rounded-xl hover:from-teal-100 hover:to-emerald-100 transition-all font-semibold shadow-sm hover:shadow-md border border-teal-200/50">
+      🆕 Спочатку нові
+    </a>
+    <a href="?sort=old{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}" class="px-5 py-2.5 bg-gradient-to-r from-teal-50 to-emerald-50 text-teal-700 rounded-xl hover:from-teal-100 hover:to-emerald-100 transition-all font-semibold shadow-sm hover:shadow-md border border-teal-200/50">
+      📅 Спочатку старі
+    </a>
+    <a href="?sort=popular{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}" class="px-5 py-2.5 bg-gradient-to-r from-teal-50 to-emerald-50 text-teal-700 rounded-xl hover:from-teal-100 hover:to-emerald-100 transition-all font-semibold shadow-sm hover:shadow-md border border-teal-200/50">
+      🔥 Спочатку популярні
+    </a>
   </div>
 </div>
 
